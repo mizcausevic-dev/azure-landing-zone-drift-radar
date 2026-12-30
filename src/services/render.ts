@@ -169,7 +169,10 @@ function layout(title: string, active: string, body: string) {
       a{color:inherit}
       .footer a{color:var(--bert2); text-decoration:none}
       code{font-family:var(--mono); font-size:12px; color:var(--bert2); background:rgba(25,199,255,.08); padding:1px 6px; border-radius:5px; border:1px solid rgba(25,199,255,.18);}
+      @media (max-width:820px){table.ttbl{display:block; overflow-x:auto}}
     </style>
+    <meta name="description" content="Azure landing-zone drift radar: a demonstration on synthetic data of policy, owner-role, network, logging and Defender drift, with remediation packets.">
+    <link rel="canonical" href="https://zone.kineticgain.com${active === "/" ? "/" : active + "/"}">
   </head>
   <body>
     <div class="grid-bg"></div>
@@ -184,7 +187,6 @@ function layout(title: string, active: string, body: string) {
       <div class="herorow">
         <section class="hero">
           <div class="chiprow">
-            <span class="meta-chip">Wave 11 · Cloud Identity and Device Control</span>
             <span class="meta-chip">Azure / Landing Zone / Guardrail proof</span>
             <span class="meta-chip">Synthetic management-group + subscription drift exports</span>
           </div>
@@ -196,16 +198,12 @@ function layout(title: string, active: string, body: string) {
         </section>
         <aside class="side">
           <div class="bluf">
-            <div class="lbl">Commercial Front Door</div>
+            <div class="lbl">Who it is for</div>
             <p><strong>Azure landing-zone, management-group, and guardrail operations for platform, identity, and security teams.</strong><br />Audit-safe visibility into policy inheritance, network exposure, Defender posture, and baseline freshness without exposing tenant credentials.</p>
           </div>
           <div class="corr">
             <div class="lbl">Proof Layer</div>
             <p><strong>Offline drift analyzer + CLI + dashboard surface.</strong><br />This repo includes a reusable analyzer that reads landing-zone drift exports and turns them into owner, guardrail, and remediation packets.</p>
-          </div>
-          <div class="corr">
-            <div class="lbl">Why it matters</div>
-            <p>Recruiters looking for <strong>Azure / Microsoft 365 / Entra / Intune / AWS / GCP</strong> should see real cloud-admin work: policy inheritance, route integrity, owner-role hygiene, and audit-safe cleanup proof.</p>
           </div>
         </aside>
       </div>
@@ -248,11 +246,10 @@ export function renderOverview() {
         </div>
       </section>
       <section class="section">
-        <div class="sh"><h2>Why operators care</h2><div class="note">azure platform proof · recruiter signal</div></div>
+        <div class="sh"><h2>Why operators care</h2><div class="note">azure platform proof</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">guardrails first</div><div class="src-tit">Repair the drift before certifying the zone</div><p>${metrics.recommendation}</p></div>
           <div class="src"><div class="src-name">control evidence</div><div class="src-tit">Turn baselines into platform-readable proof</div><p>Every lane stays tied to owner, control family, resource path, and the next concrete remediation move.</p></div>
-          <div class="src"><div class="src-name">recruiter signal</div><div class="src-tit">Show real Azure platform depth</div><p>This is real Azure landing-zone and management-group drift proof, not generic cloud copy.</p></div>
         </div>
       </section>
       <section class="section">
