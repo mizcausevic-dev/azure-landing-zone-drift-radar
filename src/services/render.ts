@@ -169,7 +169,16 @@ function layout(title: string, active: string, body: string) {
       a{color:inherit}
       .footer a{color:var(--bert2); text-decoration:none}
       code{font-family:var(--mono); font-size:12px; color:var(--bert2); background:rgba(25,199,255,.08); padding:1px 6px; border-radius:5px; border:1px solid rgba(25,199,255,.18);}
+      @media (max-width:820px){table.ttbl{display:block; overflow-x:auto}}
     </style>
+    <meta name="description" content="Azure landing-zone drift radar: a demonstration on synthetic data of policy, owner-role, network, logging and Defender drift, with remediation packets.">
+    <link rel="canonical" href="https://zone.kineticgain.com${active === "/" ? "/" : active + "/"}">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111c2b'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f4efe7'%3EZ%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="A demonstration on synthetic data of Azure landing-zone policy, identity, network, logging and Defender drift.">
+    <meta property="og:url" content="https://zone.kineticgain.com${active === "/" ? "/" : active + "/"}">
+    <meta property="og:image" content="https://kineticgain.com/site/og-image.jpg">
   </head>
   <body>
     <div class="grid-bg"></div>
@@ -184,7 +193,6 @@ function layout(title: string, active: string, body: string) {
       <div class="herorow">
         <section class="hero">
           <div class="chiprow">
-            <span class="meta-chip">Wave 11 · Cloud Identity and Device Control</span>
             <span class="meta-chip">Azure / Landing Zone / Guardrail proof</span>
             <span class="meta-chip">Synthetic management-group + subscription drift exports</span>
           </div>
@@ -196,16 +204,12 @@ function layout(title: string, active: string, body: string) {
         </section>
         <aside class="side">
           <div class="bluf">
-            <div class="lbl">Commercial Front Door</div>
+            <div class="lbl">Who it is for</div>
             <p><strong>Azure landing-zone, management-group, and guardrail operations for platform, identity, and security teams.</strong><br />Audit-safe visibility into policy inheritance, network exposure, Defender posture, and baseline freshness without exposing tenant credentials.</p>
           </div>
           <div class="corr">
             <div class="lbl">Proof Layer</div>
             <p><strong>Offline drift analyzer + CLI + dashboard surface.</strong><br />This repo includes a reusable analyzer that reads landing-zone drift exports and turns them into owner, guardrail, and remediation packets.</p>
-          </div>
-          <div class="corr">
-            <div class="lbl">Why it matters</div>
-            <p>Recruiters looking for <strong>Azure / Microsoft 365 / Entra / Intune / AWS / GCP</strong> should see real cloud-admin work: policy inheritance, route integrity, owner-role hygiene, and audit-safe cleanup proof.</p>
           </div>
         </aside>
       </div>
@@ -248,11 +252,10 @@ export function renderOverview() {
         </div>
       </section>
       <section class="section">
-        <div class="sh"><h2>Why operators care</h2><div class="note">azure platform proof · recruiter signal</div></div>
+        <div class="sh"><h2>Why operators care</h2><div class="note">azure platform proof</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">guardrails first</div><div class="src-tit">Repair the drift before certifying the zone</div><p>${metrics.recommendation}</p></div>
           <div class="src"><div class="src-name">control evidence</div><div class="src-tit">Turn baselines into platform-readable proof</div><p>Every lane stays tied to owner, control family, resource path, and the next concrete remediation move.</p></div>
-          <div class="src"><div class="src-name">recruiter signal</div><div class="src-tit">Show real Azure platform depth</div><p>This is real Azure landing-zone and management-group drift proof, not generic cloud copy.</p></div>
         </div>
       </section>
       <section class="section">
@@ -280,7 +283,7 @@ export function renderZoneLane() {
     "/zone-lane",
     `<section class="section">
         <div class="sh"><h2>Zone Lane</h2><div class="note">owner · focus · next action</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0" aria-label="Data table">
           <thead>
             <tr>
               <th>Lane</th>
@@ -316,7 +319,7 @@ export function renderGuardrailRisks() {
     "/guardrail-risks",
     `<section class="section">
         <div class="sh"><h2>Guardrail Risks</h2><div class="note">severity · owner · control family</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0" aria-label="Data table">
           <thead>
             <tr>
               <th>Risk</th>
@@ -399,8 +402,8 @@ export function renderDocs() {
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/zone-lane</code>, <code>/guardrail-risks</code>, <code>/drift-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/zone-lane</code>, <code>/api/guardrail-risks</code>, <code>/api/drift-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline landing-zone drift analysis</div><p><code>npx azure-landing-zone-drift fixtures/azure-landing-zone-clean.json --format summary</code> renders the same posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code><a href="/api/dashboard/summary.json">/api/dashboard/summary.json</a></code>, <code><a href="/api/zone-lane.json">/api/zone-lane.json</a></code>, <code><a href="/api/guardrail-risks.json">/api/guardrail-risks.json</a></code>, <code><a href="/api/drift-posture.json">/api/drift-posture.json</a></code>, <code><a href="/api/verification.json">/api/verification.json</a></code>, <code><a href="/api/sample.json">/api/sample.json</a></code></p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline landing-zone drift analysis</div><p>In a clone of the <a href="https://github.com/mizcausevic-dev/azure-landing-zone-drift-radar">repository</a>, run <code>npm ci &amp;&amp; npm run build</code>, then <code>node dist/cli.js fixtures/azure-landing-zone-drift.json --format summary</code> for the drift summary of the sample export.</p></div>
         </div>
       </section>`
   );

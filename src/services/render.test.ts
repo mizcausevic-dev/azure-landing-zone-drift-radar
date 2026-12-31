@@ -28,3 +28,19 @@ describe("render", () => {
     expect(renderDocs()).toContain("Offline landing-zone drift analysis");
   });
 });
+
+describe("docs", () => {
+  test("lists only API files the prerender writes and no unpublished npx package", () => {
+    const html = renderDocs();
+    const listed = [...html.matchAll(/href="\/api\/([^"]+)"/g)].map((match) => match[1]);
+    expect(listed).toEqual([
+      "dashboard/summary.json",
+      "zone-lane.json",
+      "guardrail-risks.json",
+      "drift-posture.json",
+      "verification.json",
+      "sample.json"
+    ]);
+    expect(html).not.toContain("npx ");
+  });
+});
