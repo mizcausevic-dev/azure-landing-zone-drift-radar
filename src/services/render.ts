@@ -173,6 +173,12 @@ function layout(title: string, active: string, body: string) {
     </style>
     <meta name="description" content="Azure landing-zone drift radar: a demonstration on synthetic data of policy, owner-role, network, logging and Defender drift, with remediation packets.">
     <link rel="canonical" href="https://zone.kineticgain.com${active === "/" ? "/" : active + "/"}">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111c2b'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f4efe7'%3EZ%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="A demonstration on synthetic data of Azure landing-zone policy, identity, network, logging and Defender drift.">
+    <meta property="og:url" content="https://zone.kineticgain.com${active === "/" ? "/" : active + "/"}">
+    <meta property="og:image" content="https://kineticgain.com/site/og-image.jpg">
   </head>
   <body>
     <div class="grid-bg"></div>
@@ -277,7 +283,7 @@ export function renderZoneLane() {
     "/zone-lane",
     `<section class="section">
         <div class="sh"><h2>Zone Lane</h2><div class="note">owner · focus · next action</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0" aria-label="Data table">
           <thead>
             <tr>
               <th>Lane</th>
@@ -313,7 +319,7 @@ export function renderGuardrailRisks() {
     "/guardrail-risks",
     `<section class="section">
         <div class="sh"><h2>Guardrail Risks</h2><div class="note">severity · owner · control family</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0" aria-label="Data table">
           <thead>
             <tr>
               <th>Risk</th>
@@ -396,8 +402,8 @@ export function renderDocs() {
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/zone-lane</code>, <code>/guardrail-risks</code>, <code>/drift-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/zone-lane</code>, <code>/api/guardrail-risks</code>, <code>/api/drift-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline landing-zone drift analysis</div><p><code>npx azure-landing-zone-drift fixtures/azure-landing-zone-clean.json --format summary</code> renders the same posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code><a href="/api/dashboard/summary.json">/api/dashboard/summary.json</a></code>, <code><a href="/api/zone-lane.json">/api/zone-lane.json</a></code>, <code><a href="/api/guardrail-risks.json">/api/guardrail-risks.json</a></code>, <code><a href="/api/drift-posture.json">/api/drift-posture.json</a></code>, <code><a href="/api/verification.json">/api/verification.json</a></code>, <code><a href="/api/sample.json">/api/sample.json</a></code></p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline landing-zone drift analysis</div><p>In a clone of the <a href="https://github.com/mizcausevic-dev/azure-landing-zone-drift-radar">repository</a>, run <code>npm ci &amp;&amp; npm run build</code>, then <code>node dist/cli.js fixtures/azure-landing-zone-drift.json --format summary</code> for the drift summary of the sample export.</p></div>
         </div>
       </section>`
   );
