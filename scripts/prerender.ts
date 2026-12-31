@@ -27,6 +27,19 @@ fs.mkdirSync(outputDir, { recursive: true });
 fs.mkdirSync(path.join(outputDir, "api", "dashboard"), { recursive: true });
 fs.copyFileSync(path.join(root, "CNAME"), path.join(outputDir, "CNAME"));
 
+const descriptions: Record<string, string> = {
+  "zone-lane/index.html": "Sample Azure landing zones by owner, posture and next action, on synthetic data.",
+  "guardrail-risks/index.html": "Guardrail risks by severity, owner and subject, built on synthetic sample data.",
+  "drift-posture/index.html": "Drift remediation packets with blockers and status, built on synthetic sample data.",
+  "verification/index.html": "What this demonstration does and does not claim about its synthetic Azure data.",
+  "docs/index.html": "Routes, JSON payloads and command-line use for the landing-zone drift radar sample.",
+};
+
+function describe(route: string, html: string) {
+  const text = descriptions[route.replace(/\\/g, "/")];
+  return text ? html.replace(/((?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"/g, `$1${text}"`) : html;
+}
+
 const pages: Record<string, string> = {
   "index.html": renderOverview(),
   [path.join("zone-lane", "index.html")]: renderZoneLane(),
@@ -39,7 +52,7 @@ const pages: Record<string, string> = {
 for (const [relativePath, html] of Object.entries(pages)) {
   const fullPath = path.join(outputDir, relativePath);
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-  fs.writeFileSync(fullPath, html, "utf8");
+  fs.writeFileSync(fullPath, describe(relativePath, html), "utf8");
 }
 
 const apiPayloads: Record<string, unknown> = {
