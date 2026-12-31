@@ -52,5 +52,5 @@ export function toMarkdown(report: DriftReport): string {
 export function toSummary(report: DriftReport): string {
   const counts: Record<FindingSeverity, number> = { high: 0, medium: 0, low: 0, info: 0 };
   for (const finding of report.findingsList) counts[finding.severity] += 1;
-  return `${report.zones} zones · ${report.drifts} drifts · ${counts.high} high · ${counts.medium} medium (${report.ok ? "ok" : "fail"})`;
+  return `${report.zones} zones · ${report.drifts} drifts · ${counts.high} high-severity findings · ${counts.medium} medium-severity findings (${report.ok ? "ok" : "fail"})`;
 }
