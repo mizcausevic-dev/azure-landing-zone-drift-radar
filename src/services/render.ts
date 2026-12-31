@@ -235,6 +235,10 @@ function severityClass(value: string) {
   return "info";
 }
 
+function plural(count: number, noun: string) {
+  return count === 1 ? noun : `${noun}s`;
+}
+
 export function renderOverview() {
   const metrics = summary();
   return layout(
@@ -244,11 +248,11 @@ export function renderOverview() {
         <div class="sh"><h2>Operator Snapshot</h2><div class="note">guardrails · identity · network · baseline freshness</div></div>
         <div class="kpis">
           <div class="kpi cyan"><div class="v">${metrics.zones}</div><div class="lbl">zones</div><div class="h">Synthetic Azure landing-zone baselines across management-group and subscription scopes.</div></div>
-          <div class="kpi green"><div class="v">${metrics.currentBaselines}</div><div class="lbl">current baselines</div><div class="h">Baselines fresh enough to trust for drift and rollout decisions.</div></div>
+          <div class="kpi green"><div class="v">${metrics.currentBaselines}</div><div class="lbl">${plural(metrics.currentBaselines, "current baseline")}</div><div class="h">Baselines fresh enough to trust for drift and rollout decisions.</div></div>
           <div class="kpi plum"><div class="v">${metrics.drifts}</div><div class="lbl">drifts</div><div class="h">Observed platform control deviations across policy, identity, network, logging, and Defender.</div></div>
           <div class="kpi red"><div class="v">${metrics.guardrailDrifts}</div><div class="lbl">guardrail drifts</div><div class="h">Control changes that are actively weakening the expected landing-zone posture.</div></div>
           <div class="kpi amber"><div class="v">${metrics.networkDrifts}</div><div class="lbl">network drifts</div><div class="h">Public ingress and route-path changes still visible in the Azure perimeter layer.</div></div>
-          <div class="kpi red"><div class="v">${metrics.identityDrifts}</div><div class="lbl">identity drifts</div><div class="h">Owner-role and privilege-path deviations needing cleanup before further admin expansion.</div></div>
+          <div class="kpi red"><div class="v">${metrics.identityDrifts}</div><div class="lbl">${plural(metrics.identityDrifts, "identity drift")}</div><div class="h">Owner-role and privilege-path deviations needing cleanup before further admin expansion.</div></div>
         </div>
       </section>
       <section class="section">
